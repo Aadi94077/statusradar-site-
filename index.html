@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Private Access — Join Now</title>
+  <title>Dark Hustle Code — Private Access</title>
   <style>
     * {
       margin: 0;
@@ -32,7 +32,6 @@
       padding: 28px 22px 24px;
       text-align: center;
       box-shadow: 0 0 40px rgba(0, 230, 118, 0.12), 0 20px 50px rgba(0, 0, 0, 0.7);
-      position: relative;
     }
 
     .live-badge {
@@ -84,7 +83,7 @@
     }
 
     h1 {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.3px;
       margin-bottom: 6px;
@@ -105,7 +104,7 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 16px;
-      padding: 14px 14px;
+      padding: 14px;
       text-align: left;
       margin-bottom: 22px;
       display: flex;
@@ -143,7 +142,7 @@
       letter-spacing: 0.2px;
       box-shadow: 0 10px 28px rgba(0, 230, 118, 0.35);
       animation: pulse 1.8s infinite;
-      transition: transform 0.15s ease;
+      cursor: pointer;
     }
 
     .cta-btn:active {
@@ -174,7 +173,7 @@
   <div class="card">
     <div class="live-badge">
       <span class="dot"></span>
-      Private Request Open
+      New Backup Vault Open
     </div>
 
     <div class="logo-wrap">
@@ -184,12 +183,12 @@
       </svg>
     </div>
 
-    <h1>SECRET <span class="accent">VAULT</span> 📈</h1>
-    <p class="sub">No gyaan, sirf real scene 💀<br />Request bhejo — approval instant mil jayega.</p>
+    <h1>DARK HUSTLE <span class="accent">CODE</span> 📈</h1>
+    <p class="sub">No gyaan, sirf real scene 💀<br />Request bhejo — batch mein approve ho raha hai.</p>
 
     <div class="points">
       <div class="point"><span class="icon">⚡</span><span>Daily tricks &amp; live updates sabse pehle</span></div>
-      <div class="point"><span class="icon">🔒</span><span>100% Private Telegram (sirf selected members)</span></div>
+      <div class="point"><span class="icon">🔒</span><span>Private Backup Channel (limited entry)</span></div>
       <div class="point"><span class="icon">⏳</span><span>Link kabhi bhi close ho sakta hai</span></div>
     </div>
 
@@ -197,29 +196,44 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="#050505">
         <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
       </svg>
-      JOIN PRIVATE TELEGRAM
+      REQUEST PRIVATE ACCESS
     </a>
 
-    <div class="timer-text" id="timerText">Telegram 3 second mein open ho raha hai...</div>
+    <div class="timer-text" id="timerText">Telegram 2 second mein open ho raha hai...</div>
     <div class="footer-note">Agar auto-open na ho, upar button par tap karo 👆</div>
   </div>
 
   <script>
-    const TELEGRAM_LINK = "https://t.me/+MCARK3DXGgVhYmI9";
+    const APP_LINK = "tg://join?invite=MCARK3DXGgVhYmI9";
+    const WEB_LINK = "https://t.me/+MCARK3DXGgVhYmI9";
 
     const btn = document.getElementById("tgBtn");
     const timerEl = document.getElementById("timerText");
-    btn.href = TELEGRAM_LINK;
 
-    let seconds = 3;
+    function openTelegram() {
+      timerEl.textContent = "Opening Telegram... ⚡";
+      window.location.href = APP_LINK;
+
+      setTimeout(() => {
+        if (!document.hidden) {
+          window.location.href = WEB_LINK;
+        }
+      }, 1200);
+    }
+
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      openTelegram();
+    });
+
+    let seconds = 2;
     const countdown = setInterval(() => {
       seconds--;
       if (seconds > 0) {
         timerEl.textContent = "Telegram " + seconds + " second mein open ho raha hai...";
       } else {
         clearInterval(countdown);
-        timerEl.textContent = "Opening Telegram... ⚡";
-        window.location.href = TELEGRAM_LINK;
+        openTelegram();
       }
     }, 1000);
   </script>
